@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UdeLine | Tienda Deportiva Premium</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+    <!-- Contenedor Superior (Navegación + Header) -->
+    <div class="nav-header-wrapper">
+        <div class="nav-header-container">
+            <!-- Barra de navegación -->
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Inicio</a></li>
+                    <li><a href="#store-section">Productos</a></li>
+                    <li><a href="#store-footer">Contacto</a></li>
+                    <li><a href="#store-footer">Sobre Nosotros</a></li>
+                </ul>
+            </nav>
+
+            <!-- Cabecera Principal -->
+            <header>
+                <h1 class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                    <img src="imgs/udelineimage.jpeg" alt="Logo UdeLine" class="logo" />
+                    UdeLine
+                </h1>
+
+                <!-- Contenedor del ícono de carrito -->
+                <div class="container-icon">
+                    <div class="container-cart-icon" id="btn-cart-toggle">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            stroke="currentColor"
+                            class="icon-cart"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+                            />
+                        </svg>
+                        <div class="count-products">
+                            <span id="contador-productos">0</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </div>
+    </div>
+
+    <!-- Sección Hero Promocional -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">Nueva Colección 2026</span>
+                <h2 class="hero-title">Equípate con lo mejor de <span>UdeLine</span></h2>
+                <p class="hero-description">
+                    Lleva tu rendimiento al siguiente nivel. Descubre calzado y prendas deportivas con diseños innovadores de las marcas que lideran el mundo del deporte.
+                </p>
+                <a href="#store-section" class="hero-btn">
+                    Ver Catálogo
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:16px; height:16px; margin-left: 2px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </a>
+            </div>
+            <div class="hero-image-container">
+                <img src="imgs/tenisnike.jpg" alt="Tenis Nike de Colección" id="hero-shoe" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Buscador y Filtros -->
+    <section class="filter-search-section">
+        <div class="search-box-container">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="search-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.604 10.604z" />
+            </svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Buscar tenis, sudaderas, marcas..." />
+        </div>
+        <div class="brand-filters" id="brand-filters-container">
+            <button class="btn-filter active" data-filter="all">Todos</button>
+            <button class="btn-filter" data-filter="Nike">Nike</button>
+            <button class="btn-filter" data-filter="Adidas">Adidas</button>
+            <button class="btn-filter" data-filter="Under Armour">Under Armour</button>
+        </div>
+    </section>
+
+    <!-- Catálogo Principal de la Tienda -->
+    <main class="main-store-container" id="store-section">
+        <h2 class="store-title">Catálogo <span class="count-indicator" id="products-count">5</span></h2>
+        
+        <div class="container-items" id="products-grid">
+            <!-- Producto 1: Tenis Nike -->
+            <div class="item" data-brand="Nike">
+                <span class="product-brand-tag">Nike</span>
+                <figure>
+                    <img src="imgs/tenisnike.jpg" alt="Tenis Nike" />
+                </figure>
+                <div class="info-product">
+                    <h2>Tenis Nike Air Max Sport</h2>
+                    <div class="price-container">
+                        <span class="price">$1299</span>
+                        <span class="price-original">$1799</span>
+                    </div>
+                    <button class="btn-add-cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Añadir al carrito
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 2: Tenis Under Armour -->
+            <div class="item" data-brand="Under Armour">
+                <span class="product-brand-tag">Under Armour</span>
+                <figure>
+                    <img src="imgs/tenisunder.jpg" alt="Tenis Under Armour" />
+                </figure>
+                <div class="info-product">
+                    <h2>Tenis Under Armour Charged</h2>
+                    <div class="price-container">
+                        <span class="price">$1899</span>
+                        <span class="price-original">$2499</span>
+                    </div>
+                    <button class="btn-add-cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Añadir al carrito
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 3: Sudadera deportiva Nike -->
+            <div class="item" data-brand="Nike">
+                <span class="product-brand-tag">Nike</span>
+                <figure>
+                    <img src="imgs/sudaderanike.jpg" alt="Sudadera deportiva Nike" />
+                </figure>
+                <div class="info-product">
+                    <h2>Sudadera deportiva Nike Therma</h2>
+                    <div class="price-container">
+                        <span class="price">$899</span>
+                        <span class="price-original">$1199</span>
+                    </div>
+                    <button class="btn-add-cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Añadir al carrito
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 4: Camisa Adidas -->
+            <div class="item" data-brand="Adidas">
+                <span class="product-brand-tag">Adidas</span>
+                <figure>
+                    <img src="imgs/camisaadidas.jpg" alt="Camisa Deportiva Adidas" />
+                </figure>
+                <div class="info-product">
+                    <h2>Camisa Deportiva Adidas Fit</h2>
+                    <div class="price-container">
+                        <span class="price">$899</span>
+                        <span class="price-original">$1099</span>
+                    </div>
+                    <button class="btn-add-cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Añadir al carrito
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 5: Tenis Adidas -->
+            <div class="item" data-brand="Adidas">
+                <span class="product-brand-tag">Adidas</span>
+                <figure>
+                    <img src="imgs/tenisadidas.jpg" alt="Tenis Adidas" />
+                </figure>
+                <div class="info-product">
+                    <h2>Tenis Adidas Response Classic</h2>
+                    <div class="price-container">
+                        <span class="price">$1299</span>
+                        <span class="price-original">$1599</span>
+                    </div>
+                    <button class="btn-add-cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Añadir al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Overlay y Drawer del Carrito Lateral -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="container-cart-products" id="cart-drawer">
+        <!-- Cabecera del Drawer -->
+        <div class="cart-drawer-header">
+            <h2>Mi Carrito <span class="badge" id="cart-drawer-badge">0</span></h2>
+            <button class="btn-close-cart" id="btn-close-cart">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Contenido de productos -->
+        <div class="row-product" id="cart-row-product">
+            <!-- Rellenado dinámico desde index.js -->
+        </div>
+
+        <!-- Pie del Drawer (Total y Botón Pagar) -->
+        <div class="cart-drawer-footer" id="cart-drawer-footer">
+            <div class="cart-total">
+                <h3>Subtotal Estimado:</h3>
+                <span class="total-pagar" id="cart-total-amount">$0</span>
+            </div>
+            <a href="confirmacion_pago.html" class="btn-pay-cart" id="btn-checkout">Proceder al Pago</a>
+        </div>
+    </div>
+
+    <!-- Contenedor Global para Notificaciones Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Pie de Página -->
+    <footer class="store-footer" id="store-footer">
+        <p>&copy; 2026 UdeLine Premium Store. Todos los derechos reservados.</p>
+        <p>Los mejores productos deportivos a la puerta de tu hogar.</p>
+        <div class="store-footer-links">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos de Servicio</a>
+            <a href="#">Contacto de Soporte</a>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

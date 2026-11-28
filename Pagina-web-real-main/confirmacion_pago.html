@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UdeLine | Pago Seguro y Confirmación</title>
+    <link rel="stylesheet" href="confirmacion_pago.css">
+</head>
+<body>
+
+    <!-- Contenedor Principal de la Pasarela -->
+    <div class="checkout-layout-wrapper">
+        
+        <!-- Enlace Volver Atrás -->
+        <a href="inicio.html" class="btn-back-store">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+            Volver a la tienda
+        </a>
+
+        <!-- Contenedor de Dos Columnas (Se ocultará al pagar con éxito) -->
+        <div class="checkout-main-grid" id="checkout-main-grid">
+            
+            <!-- Columna Izquierda: Formulario e Interactividad de Tarjeta -->
+            <div class="checkout-left-column">
+                <h1 class="checkout-title">Pasarela de Pago</h1>
+
+                <!-- Tarjeta de Crédito Visual 3D -->
+                <div class="credit-card-container">
+                    <div class="credit-card" id="credit-card">
+                        
+                        <!-- Cara Frontal -->
+                        <div class="card-face card-front">
+                            <div class="card-glow"></div>
+                            <div class="card-header-row">
+                                <div class="card-chip"></div>
+                                <div class="card-network-logo" id="card-network-logo">
+                                    <span class="card-network-text">UdeLine</span>
+                                </div>
+                            </div>
+                            <div class="card-number-display" id="display-card-number">•••• •••• •••• ••••</div>
+                            <div class="card-footer-row">
+                                <div class="card-holder-group">
+                                    <span class="card-label">Titular</span>
+                                    <div class="card-value-display" id="display-card-name">NOMBRE COMPLETO</div>
+                                </div>
+                                <div class="card-expiry-group">
+                                    <span class="card-label">Expira</span>
+                                    <div class="card-value-display" id="display-card-expiry">MM/AA</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cara Trasera (Gira 180° al enfocar el CVV) -->
+                        <div class="card-face card-back">
+                            <div class="card-black-strip"></div>
+                            <div class="card-signature-area">
+                                <div class="card-signature-bar"></div>
+                                <div class="card-cvv-display" id="display-card-cvv">•••</div>
+                            </div>
+                            <div class="card-back-branding">
+                                <span>UdeLine Premium Payment</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Formulario de Pago Seguro -->
+                <form id="payment-form" class="form-container">
+                    
+                    <div class="input-group">
+                        <label for="name">Nombre en la Tarjeta</label>
+                        <input type="text" id="name" placeholder="Ej. Juan Pérez" autocomplete="cc-name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="tucorreo@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="address">Dirección de Envío</label>
+                        <input type="text" id="address" placeholder="Calle, Número, Colonia, Ciudad" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="card-number">Número de Tarjeta</label>
+                        <input type="text" id="card-number" placeholder="4000 1234 5678 9010" maxlength="19" autocomplete="cc-number" required>
+                    </div>
+
+                    <div class="card-two-columns">
+                        <div class="input-group">
+                            <label for="expiry-date">Fecha de Expiración</label>
+                            <input type="text" id="expiry-date" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cvv">Código de Seguridad (CVV)</label>
+                            <input type="password" id="cvv" placeholder="123" maxlength="3" autocomplete="cc-csc" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-pay" id="btn-pay-submit">
+                        <span class="btn-text">Confirmar Pago Seguro</span>
+                        <span class="btn-spinner hidden" id="btn-spinner"></span>
+                    </button>
+                    
+                    <!-- Insignias de Seguridad -->
+                    <div class="security-badges">
+                        <svg class="lock-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                        <span>Conexión encriptada SSL de 256 bits. Tu pago es seguro.</span>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Columna Derecha: Resumen de Carrito -->
+            <div class="checkout-right-column">
+                <div class="cart-summary-box">
+                    <h2>Resumen del Pedido</h2>
+                    
+                    <!-- Artículos del pedido (Scrollable) -->
+                    <div class="cart-items" id="cart-summary-items">
+                        <!-- Rellenado dinámico desde confirmacion_pago.js -->
+                    </div>
+
+                    <!-- Resumen de Costos -->
+                    <div class="cost-summary-list">
+                        <div class="cost-row">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="cost-row">
+                            <span>Envío</span>
+                            <span class="shipping-free">Gratis</span>
+                        </div>
+                        <div class="cost-row cost-total-row">
+                            <span>Total a pagar</span>
+                            <span id="totalAmount">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pantalla de Éxito y Ticket (Inicialmente oculta) -->
+        <div class="success-screen-wrapper hidden" id="success-screen">
+            <div class="success-card animate-pop">
+                <!-- Ícono animado -->
+                <div class="success-checkmark-circle">
+                    <svg class="checkmark-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+                
+                <h2>¡Compra Completada con Éxito!</h2>
+                <p class="success-intro-text">Hemos procesado tu pago de forma segura. Se ha enviado un correo con los detalles del envío.</p>
+
+                <!-- Ticket Electrónico Detallado -->
+                <div class="ticket-receipt" id="ticket-receipt">
+                    <div class="receipt-header">
+                        <h3>UdeLine Premium Store</h3>
+                        <p class="receipt-order-id" id="receipt-order-id">Pedido #UD-48291</p>
+                        <p class="receipt-date" id="receipt-date">23 de Mayo de 2026</p>
+                    </div>
+
+                    <!-- Detalles del ticket -->
+                    <div class="receipt-body">
+                        <div class="receipt-title-bar">Resumen de Compra</div>
+                        
+                        <!-- Lista de productos comprados en ticket -->
+                        <div class="receipt-items-list" id="receipt-items-list">
+                            <!-- JS inyecta los productos aquí -->
+                        </div>
+
+                        <div class="receipt-divider"></div>
+
+                        <!-- Datos del cliente y envío -->
+                        <div class="receipt-info-row">
+                            <span class="info-label">Cliente:</span>
+                            <span class="info-val" id="receipt-client-name">Juan Pérez</span>
+                        </div>
+                        <div class="receipt-info-row">
+                            <span class="info-label">Dirección:</span>
+                            <span class="info-val" id="receipt-delivery-address">Dirección</span>
+                        </div>
+                        <div class="receipt-info-row">
+                            <span class="info-label">Método:</span>
+                            <span class="info-val" id="receipt-card-brand">Tarjeta Visa</span>
+                        </div>
+
+                        <div class="receipt-divider"></div>
+
+                        <!-- Costo total -->
+                        <div class="receipt-total-row">
+                            <span>TOTAL PAGADO</span>
+                            <span id="receipt-total-paid">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="receipt-footer">
+                        <p>¡Gracias por tu preferencia!</p>
+                        <p>Soporte: ayuda@udeline.com</p>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción en Éxito -->
+                <div class="success-action-buttons">
+                    <button class="btn-print" onclick="window.print();">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 16px; height: 16px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0a2.25 2.25 0 01-2.244 2.077H8.584A2.25 2.25 0 016.34 18m11.318-6.311L18 7.5a2.25 2.25 0 00-2.25-2.25h-7.5A2.25 2.25 0 006 7.5l.682 4.19m11.318 0a48.39 48.39 0 00-11.318 0m9.25-5.5h1.5m-1.5 3h1.5m-7.5-3h.008v.008H7.5V5.25z" />
+                        </svg>
+                        Imprimir Recibo
+                    </button>
+                    <a href="inicio.html" class="btn-return-home">Regresar al Catálogo</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="confirmacion_pago.js"></script>
+</body>
+</html>
